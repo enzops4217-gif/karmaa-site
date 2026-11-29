@@ -35,7 +35,7 @@ module.exports = [
 <p>The KarmaaOptimizer name, logo, software, texts, screenshots and graphics on this site are protected by intellectual property law. Any reproduction or use without prior written permission is prohibited, except for short quotations with a link to the source.</p>
 <p>Third-party trademarks mentioned on this site (Windows, NVIDIA, AMD, Intel, game names…) belong to their owners. KarmaaOptimizer is not affiliated with or endorsed by them.</p>
 <h2>Liability</h2>
-<p>The guides on this site are provided for information. We do our best to keep them accurate, but settings and software change. Apply changes to your PC at your own pace, create a restore point first and measure the result.</p>
+<p>The information on this site is provided for information only. We do our best to keep it accurate, but Windows, drivers and games change over time.</p>
 <h2>Contact</h2>
 <p>See the <a href="../contact/">contact page</a>.</p>`,
     },
@@ -65,7 +65,7 @@ module.exports = [
 <p>Le nom KarmaaOptimizer, le logo, le logiciel, les textes, captures d’écran et visuels de ce site sont protégés par le droit de la propriété intellectuelle. Toute reproduction ou utilisation sans autorisation écrite préalable est interdite, sauf courte citation avec un lien vers la source.</p>
 <p>Les marques tierces citées sur ce site (Windows, NVIDIA, AMD, Intel, noms de jeux…) appartiennent à leurs propriétaires. KarmaaOptimizer n’est ni affilié ni approuvé par eux.</p>
 <h2>Responsabilité</h2>
-<p>Les guides de ce site sont fournis à titre d’information. On fait au mieux pour qu’ils restent exacts, mais les réglages et les logiciels évoluent. Applique les changements à ton rythme, crée un point de restauration avant et mesure le résultat.</p>
+<p>Les informations de ce site sont fournies à titre indicatif. On fait au mieux pour qu’elles restent exactes, mais Windows, les pilotes et les jeux évoluent.</p>
 <h2>Contact</h2>
 <p>Voir la <a href="../contact/">page contact</a>.</p>`,
     },
