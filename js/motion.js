@@ -1,7 +1,6 @@
-/* Animations légères du site (accueil, guides, pages légales).
+/* Animations légères du site (accueil, pages légales).
    - Apparition progressive au défilement (opacity + transform seulement, via la classe .rv-in).
    - Barre du haut plus opaque une fois la page défilée ; lien de section actif dans la navigation.
-   - Sommaire des guides : titre en cours surligné.
    Rien ne bouge si l'utilisateur réduit les animations ; sans JavaScript tout reste visible.
    Les blocs déjà animés par site.js (GSAP) ne sont pas touchés : .big, .prof, .pil, .faqlist details, .price. */
 (function () {
@@ -13,7 +12,7 @@
   var STAGGER_MAX = 6;
 
   /* --- Survol : élévation des cartes (bordure seule pour celles animées par GSAP) --- */
-  $$('.steps li, .feat-col, .guide-card').forEach(function (el) { el.classList.add('lift'); });
+  $$('.steps li, .feat-col').forEach(function (el) { el.classList.add('lift'); });
   $$('.prof, .pil').forEach(function (el) { el.classList.add('lift-b'); });
 
   /* --- Barre du haut : fond plein après quelques pixels --- */
@@ -49,7 +48,6 @@
     ids.forEach(function (id) { io.observe(map[id].t); });
   }
   spy($$('.top nav a[href^="#"]'), '-45% 0px -50% 0px');
-  spy($$('.toc a'), '-15% 0px -70% 0px');
 
   /* --- Apparition au défilement --- */
   if (reduced || !hasIO) return;
@@ -57,8 +55,8 @@
     '.sec-head > :not(.big)',
     '.steps > li', '.gal', '.scan-copy > p', '.scan-shot',
     '.feat-cols > .feat-col', '.feat-tags', '.cmp', '.cmp-foot', '.note-c',
-    '.doc-head > *', '.doc > h2', '.doc > .tip', '.doc > table', '.doc-cta', '.doc-related',
-    '.guide-grid > li', '.foot-grid > *'
+    '.doc-head > *', '.doc > h2', '.doc > .tip', '.doc > table',
+    '.foot-grid > *'
   ];
   var items = [];
   GROUPS.forEach(function (sel) {
