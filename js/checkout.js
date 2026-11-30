@@ -1,15 +1,15 @@
 /* Fenêtre d'achat : récapitulatif avant le paiement Stripe (FR / EN selon la page).
    Sans JavaScript, les boutons restent de simples liens vers le paiement. */
 (function () {
-  var STRIPE = 'https://buy.stripe.com/28EcN5eMxgVM5wy5SP53O06';
+  var STRIPE = 'https://buy.stripe.com/28EaEX6g1gVM2kmftp53O07';
   var en = document.documentElement.lang === 'en';
   var T = en ? {
-    title: 'KarmaaOptimizer', sub: 'Lifetime license · 1 PC', price: '€50', once: 'paid once',
+    title: 'KarmaaOptimizer', sub: 'Lifetime license · 1 PC', price: '€30', once: 'paid once',
     steps: ['Pay by card, Apple Pay or Google Pay', 'Get your license and the setup by email within minutes', 'Install the app and paste your license'],
     incl: ['250 tweaks and 3 profiles', 'Automatic updates', 'KarmaaAI assistant', 'Help on Discord'],
     go: 'Continue to secure payment', opening: 'Opening secure payment…', secure: 'Secure payment by Stripe · We never see your card', close: 'Close'
   } : {
-    title: 'KarmaaOptimizer', sub: 'Licence à vie · 1 PC', price: '50 €', once: 'payé une fois',
+    title: 'KarmaaOptimizer', sub: 'Licence à vie · 1 PC', price: '30 €', once: 'payé une fois',
     steps: ['Paie par carte, Apple Pay ou Google Pay', 'Reçois ta licence et le setup par e-mail en quelques minutes', 'Installe l’app et colle ta licence'],
     incl: ['250 réglages et 3 profils', 'Mises à jour automatiques', 'Assistant KarmaaAI', 'Aide sur Discord'],
     go: 'Continuer vers le paiement sécurisé', opening: 'Ouverture du paiement sécurisé…', secure: 'Paiement sécurisé par Stripe · Ta carte n’est jamais visible pour nous', close: 'Fermer'

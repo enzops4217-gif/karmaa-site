@@ -9,7 +9,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://karmaaoptimizer.com';
-const STRIPE = 'https://buy.stripe.com/28EcN5eMxgVM5wy5SP53O06';
+const STRIPE = 'https://buy.stripe.com/28EaEX6g1gVM2kmftp53O07';
 const DISCORD = 'https://discord.gg/6hES7Hn3u7';
 const TODAY = '2026-11-29';
 const DATE = { en: 'November 29, 2026', fr: '29 novembre 2026' };
@@ -22,7 +22,7 @@ const T = {
     locale: 'en_US', altLocale: 'fr_FR', home: '/', og: '/assets/og-en.jpg?v=50',
     skip: 'Skip to content', mainNav: 'Main navigation', footNav: 'Footer navigation', legalNav: 'Legal',
     nav: [['Features', '/#features'], ['Price', '/#offre'], ['FAQ', '/#faq']],
-    buyTop: 'Buy · €50',
+    buyTop: 'Buy · €30',
     footP: 'A Windows optimizer for gamers. 250 reversible tweaks, nothing injected.',
     footHelp: 'Help on Discord, 7 days a week', other: 'Version française', otherShort: 'FR', otherTitle: 'Version française',
     crumbHome: 'Home', updated: 'Updated',
@@ -33,7 +33,7 @@ const T = {
     locale: 'fr_FR', altLocale: 'en_US', home: '/fr/', og: '/assets/og-fr.jpg?v=50',
     skip: 'Aller au contenu', mainNav: 'Navigation principale', footNav: 'Navigation du pied de page', legalNav: 'Informations légales',
     nav: [['Fonctionnalités', '/fr/#features'], ['Prix', '/fr/#offre'], ['FAQ', '/fr/#faq']],
-    buyTop: 'Acheter · 50 €',
+    buyTop: 'Acheter · 30 €',
     footP: 'Un optimiseur Windows pour les joueurs. 250 réglages réversibles, rien d’injecté.',
     footHelp: 'De l’aide sur Discord, 7 jours sur 7', other: 'English version', otherShort: 'EN', otherTitle: 'English version',
     crumbHome: 'Accueil', updated: 'Mis à jour le',

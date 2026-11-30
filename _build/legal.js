@@ -86,7 +86,7 @@ module.exports = [
 <p>The license does not transfer ownership of the software. You may not resell, share, rent, decompile or modify it, except where the law allows it. ${en('say whether the license can be moved to another PC, and how')}</p>
 <p>The main features are described on the <a href="/">home page</a>. Minimum requirements: Windows 10 or Windows 11, an internet connection for activation. ${en('add any other requirement')}</p>
 <h2>3. Price</h2>
-<p>The price is <strong>€50</strong>, paid once. ${en('state whether the price includes VAT, or the VAT exemption mention')} The price shown at the time of order applies.</p>
+<p>The price is <strong>€30</strong>, paid once. ${en('state whether the price includes VAT, or the VAT exemption mention')} The price shown at the time of order applies.</p>
 <h2>4. Order and payment</h2>
 <p>You order by clicking the buy button, which opens Stripe’s secure payment page. Payment is made by card or the other methods offered by Stripe (such as Apple Pay or Google Pay). The order is final once the payment is accepted. Stripe processes your payment details; we never see your card number.</p>
 <h2>5. Delivery</h2>
@@ -120,7 +120,7 @@ module.exports = [
 <p>La licence ne te transfère pas la propriété du logiciel. Tu ne peux pas le revendre, le partager, le louer, le décompiler ou le modifier, sauf dans les cas prévus par la loi. ${fr('préciser si la licence peut être déplacée sur un autre PC, et comment')}</p>
 <p>Les principales fonctions sont décrites sur la <a href="/fr/">page d’accueil</a>. Configuration minimale : Windows 10 ou Windows 11, une connexion internet pour l’activation. ${fr('autre prérequis éventuel')}</p>
 <h2>3. Prix</h2>
-<p>Le prix est de <strong>50 €</strong>, payé une seule fois. ${fr('préciser TTC, ou la mention « TVA non applicable, art. 293 B du CGI »')} Le prix applicable est celui affiché au moment de la commande.</p>
+<p>Le prix est de <strong>30 €</strong>, payé une seule fois. ${fr('préciser TTC, ou la mention « TVA non applicable, art. 293 B du CGI »')} Le prix applicable est celui affiché au moment de la commande.</p>
 <h2>4. Commande et paiement</h2>
 <p>Tu commandes en cliquant sur le bouton d’achat, qui ouvre la page de paiement sécurisée de Stripe. Le paiement se fait par carte ou par les autres moyens proposés par Stripe (comme Apple Pay ou Google Pay). La commande est ferme une fois le paiement accepté. Stripe traite tes données de paiement ; on ne voit jamais ton numéro de carte.</p>
 <h2>5. Livraison</h2>
