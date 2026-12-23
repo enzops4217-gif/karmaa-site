@@ -8,10 +8,9 @@
   var ICON = {
     search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
   };
-  // Défilement vers un élément (garde le défilement doux du site)
+  // Défilement vers un élément, sous la barre du haut
   function goTo(el) {
-    if (window.lenis && window.lenis.scrollTo) return window.lenis.scrollTo(el, { offset: -64 });
-    var y = el.getBoundingClientRect().top + scrollY - 64;
+    var y = el.getBoundingClientRect().top + scrollY - 90;
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }
 
@@ -23,7 +22,7 @@
     var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); };
     // Index : titres de sections, éléments de listes et questions (avec le texte de la réponse)
     var items = [];
-    $$('main section, main article').forEach(function (sec) {
+    $$('main section, main .doc').forEach(function (sec) {
       var h2 = $('h2', sec); var where = h2 ? h2.textContent.replace(/\s+/g, ' ').trim() : '';
       if (h2) items.push({ label: where, ctx: '', text: norm(where + ' ' + sec.textContent).slice(0, 4000), el: sec });
       $$('details', sec).forEach(function (d) {
@@ -31,12 +30,13 @@
         items.push({ label: q, ctx: T.faq, text: norm(d.textContent), el: d, open: d });
       });
       $$('h3, li', sec).forEach(function (n) {
-        if (n.closest('details') || n.closest('[hidden]')) return;
+        if (n.closest('details') || n.closest('[hidden]') || (n.matches('h3') && n.closest('li'))) return;
         // Élément de liste avec un titre en gras (fonctionnalités) : le titre sert de libellé, tout le texte est cherché
         var head = n.matches('li') && $('b, strong, h3', n);
         var t = n.textContent.replace(/\s+/g, ' ').trim(); var label = head ? head.textContent.replace(/\s+/g, ' ').trim() : t;
         if (label.length < 4 || label.length > 140) return;
-        items.push({ label: label, ctx: where, text: norm(t), el: n });
+        var card = n.matches('.bento h3') && n.closest('article'); // une carte se trouve aussi par son texte
+        items.push({ label: label, ctx: where, text: norm(card ? card.textContent : t), el: card || n });
       });
     });
     var btn = document.createElement('button');
@@ -135,30 +135,6 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); b.focus(); } });
     document.addEventListener('click', function (e) { if (isOpen() && !top.contains(e.target)) set(false); });
     matchMedia('(min-width: 834px)').addEventListener('change', function (m) { if (m.matches) set(false); });
-  })();
-
-  /* --- 6. Chargement des captures : reflet animé (skeleton) tant que l'image n'est pas arrivée --- */
-  $$('.gal-frame img, .scan-shot img').forEach(function (img) {
-    var box = img.parentElement;
-    if (img.complete && img.naturalWidth) return;
-    box.classList.add('x-loading'); box.setAttribute('aria-busy', 'true');
-    var done = function () { box.classList.remove('x-loading'); box.removeAttribute('aria-busy'); };
-    img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
-  });
-
-  /* --- 8. Barre de progression de lecture, sous la barre du haut --- */
-  (function () {
-    var top = $('.top'); if (!top) return;
-    var bar = document.createElement('div'); bar.className = 'x-progress'; bar.setAttribute('aria-hidden', 'true');
-    top.appendChild(bar);
-    var ticking = false;
-    function draw() {
-      ticking = false;
-      var max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ')';
-    }
-    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener('resize', draw); draw();
   })();
 
   /* --- 10. Impression : toutes les réponses de la FAQ dépliées, puis remises comme avant --- */

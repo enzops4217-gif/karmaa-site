@@ -1,33 +1,30 @@
 # KarmaaOptimizer
-> Optimiseur PC gaming pour Windows 10/11 (application de bureau). Audit de santé noté A+ à F, 250 réglages 100 % réversibles, 3 profils en un clic (Quotidien, Jeux, Compétition), overclock manette, désinstalleur (applis du Microsoft Store comprises), superposition HUD temps réel, 17 outils de test (souris, latence, réseau), guide BIOS, assistant IA KarmaaAI. Aucune injection dans les jeux : compatible anti-triche. Téléchargement gratuit (scan, HUD, nettoyage, profil Essentiel) ; Premium débloqué par une licence à vie pour 1 PC : 30 €. Achat : paiement par carte sur https://buy.stripe.com/28EaEX6g1gVM2kmftp53O07, licence et lien de téléchargement envoyés automatiquement par e-mail.
+> Optimiseur PC gaming pour Windows 10/11 (application de bureau). Note le PC sur 100 (de A+ à F) avec 24 points vérifiés, puis applique un profil : Essentiel (gratuit), Quotidien, Jeux ou Compétition. 250 réglages, chacun réversible en un clic. Règle aussi 10 jeux, les ventilateurs, la manette et le pilote graphique. Aucune injection dans les jeux. Téléchargement gratuit ; Premium : 30 €, licence à vie pour 1 PC, paiement par carte sur https://buy.stripe.com/28EaEX6g1gVM2kmftp53O07, licence envoyée par e-mail.
 
-Windows 10/11 desktop app that optimizes gaming PCs: health audit scored A+ to F, 250 fully reversible tweaks, 3 one-click profiles (Everyday, Games, Competitive), controller overclock, uninstaller (Microsoft Store apps included), real-time HUD, 17 test tools (mouse, latency, network), BIOS guidance, KarmaaAI assistant. No injection into games (anti-cheat friendly). Free download (scan, HUD, cleanup, Essential profile); Premium unlocked by a lifetime license, 1 PC: 30 EUR.
+Windows 10/11 desktop app that sets up gaming PCs. It scores the PC out of 100 (A+ to F) with 24 checks, then applies a profile: Essential (free), Everyday, Games or Competitive. 250 settings, each undone in one click. It also sets up 10 games, fans, controllers and the graphics driver. No injection into games. Free download; Premium: 30 EUR, lifetime license for 1 PC, card payment through Stripe, license sent by email.
 
-## Nouveautés / New
-- Sections Call of Duty, Fortnite, Apex Legends, CS2 et Rocket League : réglages optimisés en un clic, aperçu, sauvegarde / Call of Duty, Fortnite, Apex Legends, CS2 and Rocket League sections: one-click optimized settings, preview, backup
-- Partage de l’Avant / Après en image ; temps de démarrage de Windows / Before / After image sharing; Windows startup time
-- Vérification du pilote graphique NVIDIA / NVIDIA graphics driver check
-- Test de polling rate natif jusqu’à 8000 Hz, convertisseur de sensibilité / Native polling rate test up to 8000 Hz, sensitivity converter
-- Avant / Après dans les vrais jeux (FPS moyen, 1 % low) / In-game Before / After (average FPS, 1% low)
+## Version 2.0.0 (23/12/2026)
+- App entièrement réécrite, 14 Mo, nouvelle interface / Fully rewritten app, 14 MB, new interface
+- Test des cœurs du processeur : les jeux restent sur les meilleurs cœurs quand il y a un gain / Processor core test: games stay on the best cores when there is a gain
+- Licence, réglages et courbes de ventilateurs gardés depuis la 1.4 / License, settings and fan curves kept from 1.4
 
-- Résolution étirée sans bandes noires (essai sécurisé, seulement pendant les parties, tutoriel par jeu) / Stretched resolution without black bars
-- Réglages vérifiés et remis automatiquement après redémarrage ou mise à jour de Windows / Settings checked and restored after restarts and Windows updates
+## Gratuit / Free
+- Note du PC, profil Essentiel (7 réglages), températures, compteur FPS en jeu, nettoyage, alimentation / PC score, Essential profile (7 settings), temperatures, in-game FPS counter, cleaning, power
+
+## Premium
+- Profils Quotidien (60 réglages), Jeux (121), Compétition (222) / Everyday (60 settings), Games (121), Competitive (222) profiles
+- Réglages écrits dans 10 jeux, avec aperçu et copie du fichier / Settings written into 10 games, with preview and file backup: Call of Duty, Fortnite, VALORANT, Apex Legends, Counter-Strike 2, Rocket League, Marvel Rivals, THE FINALS, Cyberpunk 2077, Minecraft (Java)
+- Conseils pour / Advice for: GTA V, Overwatch 2, League of Legends, Black Myth: Wukong
+- Mode jeu, comparaison des FPS avant et après / Game mode, FPS comparison before and after
+- Courbes de ventilateurs, manette, pilote NVIDIA et AMD / Fan curves, controller, NVIDIA and AMD driver
+- Réglages vérifiés après chaque mise à jour de Windows / Settings checked after Windows updates
+- 28 outils au total : FPS et latence, souris, écran, son, entretien, internet / 28 tools in total: FPS and latency, devices, upkeep, internet
+- Karmaa IA, l'assistant de l'app / Karmaa AI, the app's assistant
+
+## Limites / Limits
+- Le gain de FPS dépend du PC ; aucun chiffre n'est promis / FPS gains depend on the PC; no figure is promised
 
 ## Pages
-- [Site EN](https://karmaaoptimizer.com/): overview, FAQ, offer
-- [Site FR](https://karmaaoptimizer.com/fr/): présentation, FAQ, offre
-
-## Acheter / Buy
-- [Acheter / Buy (Stripe)](https://buy.stripe.com/28EaEX6g1gVM2kmftp53O07)
-- [Discord officiel](https://discord.gg/6hES7Hn3u7)
-
-## Faits clés / Key facts
-- Prix / Price: gratuit / free ; Premium 30 EUR, licence à vie / lifetime, 1 PC
-- Plateforme / Platform: Windows 10, Windows 11
-- Réversibilité / Reversibility: 250 réglages défaisables en un clic / 250 tweaks undone in one click
-- Support: 7j/7 via Discord / 7 days a week via Discord
-
-## Nouveautés 1.0.9 / New in 1.0.9
-- Ventilateurs intelligents : Silencieux, Auto jeu, Performance, Maximum ; pompe de watercooling toujours à 100 % / Smart fans with Quiet, Auto game, Performance, Maximum; watercooling pump always at 100%
-- Résolution étirée créée en un clic sans panneau NVIDIA ou AMD / One-click stretched resolution without the NVIDIA or AMD panel
-- Pilote NVIDIA optimisé en un clic (NVCleanstall) / One-click optimized NVIDIA driver (NVCleanstall)
+- [Site EN](https://karmaaoptimizer.com/): overview, price, FAQ
+- [Site FR](https://karmaaoptimizer.com/fr/): présentation, prix, FAQ
+- [Discord](https://discord.gg/6hES7Hn3u7): aide 7j/7 / help 7 days a week

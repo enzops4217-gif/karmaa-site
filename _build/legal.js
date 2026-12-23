@@ -174,7 +174,7 @@ module.exports = [
 <li><strong>Update checks</strong>: the app reads a version file on karmaaoptimizer.com.</li>
 <li><strong>Driver checks</strong>: the app can query NVIDIA’s servers to find the latest graphics driver for your card.</li>
 <li><strong>Network test</strong>: if you run it, the speed test uses Cloudflare’s speed test servers.</li>
-<li><strong>KarmaaAI assistant</strong>: the messages you send to the assistant, and the PC information you choose to share with it, are sent to our server hosted on Cloudflare Workers to generate an answer. ${en('name the AI provider used behind it, what is logged and for how long')}</li>
+<li><strong>Karmaa AI assistant</strong>: the messages you send to the assistant, and the PC information you choose to share with it, are sent to our server hosted on Cloudflare Workers to generate an answer. ${en('name the AI provider used behind it, what is logged and for how long')}</li>
 </ul>
 <p>${en('confirm that the app sends no other data (telemetry, crash reports), or list it')}</p>
 <h2>Discord</h2>
@@ -215,7 +215,7 @@ module.exports = [
 <li><strong>La recherche de mises à jour</strong> : l’app lit un fichier de version sur karmaaoptimizer.com.</li>
 <li><strong>La vérification des pilotes</strong> : l’app peut interroger les serveurs de NVIDIA pour trouver le dernier pilote de ta carte graphique.</li>
 <li><strong>Le test réseau</strong> : si tu le lances, le test de débit utilise les serveurs de test de Cloudflare.</li>
-<li><strong>L’assistant KarmaaAI</strong> : les messages que tu envoies à l’assistant, et les infos sur ton PC que tu choisis de lui partager, sont envoyés à notre serveur hébergé sur Cloudflare Workers pour générer une réponse. ${fr('nommer le fournisseur d’IA utilisé derrière, ce qui est enregistré et combien de temps')}</li>
+<li><strong>L’assistant Karmaa IA</strong> : les messages que tu envoies à l’assistant, et les infos sur ton PC que tu choisis de lui partager, sont envoyés à notre serveur hébergé sur Cloudflare Workers pour générer une réponse. ${fr('nommer le fournisseur d’IA utilisé derrière, ce qui est enregistré et combien de temps')}</li>
 </ul>
 <p>${fr('confirmer que l’app n’envoie aucune autre donnée (télémétrie, rapports de plantage), ou les lister')}</p>
 <h2>Discord</h2>

@@ -13,28 +13,28 @@ const STRIPE = 'https://buy.stripe.com/28EaEX6g1gVM2kmftp53O07';
 const DISCORD = 'https://discord.gg/6hES7Hn3u7';
 const TODAY = '2026-11-29';
 const DATE = { en: 'November 29, 2026', fr: '29 novembre 2026' };
-const CSSV = 25;
+const CSSV = 27;
 
 const LEGAL = require('./legal');
 
 const T = {
   en: {
-    locale: 'en_US', altLocale: 'fr_FR', home: '/', og: '/assets/og-en.jpg?v=50',
+    locale: 'en_US', altLocale: 'fr_FR', home: '/', og: '/assets/og-en.jpg?v=60',
     skip: 'Skip to content', mainNav: 'Main navigation', footNav: 'Footer navigation', legalNav: 'Legal',
     nav: [['Features', '/#features'], ['Price', '/#offre'], ['FAQ', '/#faq']],
     buyTop: 'Buy · €30',
-    footP: 'A Windows optimizer for gamers. 250 reversible tweaks, nothing injected.',
+    footP: 'The Windows optimizer for gamers. 250 reversible settings, nothing injected.',
     footHelp: 'Help on Discord, 7 days a week', other: 'Version française', otherShort: 'FR', otherTitle: 'Version française',
     crumbHome: 'Home', updated: 'Updated',
     legal: [['Legal notice', 'legal-notice'], ['Terms of sale', 'terms'], ['Privacy policy', 'privacy'], ['Refund policy', 'refund'], ['Contact', 'contact']],
     legalTag: 'Legal',
   },
   fr: {
-    locale: 'fr_FR', altLocale: 'en_US', home: '/fr/', og: '/assets/og-fr.jpg?v=50',
+    locale: 'fr_FR', altLocale: 'en_US', home: '/fr/', og: '/assets/og-fr.jpg?v=60',
     skip: 'Aller au contenu', mainNav: 'Navigation principale', footNav: 'Navigation du pied de page', legalNav: 'Informations légales',
     nav: [['Fonctionnalités', '/fr/#features'], ['Prix', '/fr/#offre'], ['FAQ', '/fr/#faq']],
     buyTop: 'Acheter · 30 €',
-    footP: 'Un optimiseur Windows pour les joueurs. 250 réglages réversibles, rien d’injecté.',
+    footP: 'L’optimiseur Windows pour les joueurs. 250 réglages réversibles, rien d’injecté.',
     footHelp: 'De l’aide sur Discord, 7 jours sur 7', other: 'English version', otherShort: 'EN', otherTitle: 'English version',
     crumbHome: 'Accueil', updated: 'Mis à jour le',
     legal: [['Mentions légales', 'mentions-legales'], ['CGV', 'cgv'], ['Confidentialité', 'confidentialite'], ['Remboursement', 'remboursement'], ['Contact', 'contact']],
@@ -92,7 +92,7 @@ function layout(p) {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b122a">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="KarmaaOptimizer">
 <link rel="canonical" href="${url}">
@@ -120,9 +120,9 @@ ${p.body}
 </main>
 
 ${footer(p.lang, p.altPath)}
-<script defer src="/js/checkout.js?v=2"></script>
-<script defer src="/js/extras.js?v=3"></script>
-<script defer src="/js/motion.js?v=1"></script>
+<script defer src="/js/checkout.js?v=3"></script>
+<script defer src="/js/extras.js?v=4"></script>
+<script defer src="/js/motion.js?v=2"></script>
 </body>
 </html>
 `;
@@ -165,15 +165,17 @@ ${c.body}
 }
 
 /* ---------- Sitemap ---------- */
+const HOME_DAY = '2026-12-23'; // dernière mise à jour des pages d'accueil (_build/home.js)
 const pairs = [['/', '/fr/', 1.0, 0.9]];
 for (const pg of LEGAL) pairs.push([legalPath('en', pg.slug.en), legalPath('fr', pg.slug.fr), 0.3, 0.3]);
-const img = (l) => ['01-overview', '02-scan-score', '03-profiles', '05-hud-overlay', '10-games'].map((n) => `<image:image><image:loc>${SITE}/assets/img/app/${l}/${n}.webp</image:loc></image:image>`).join('');
+const img = (l) => ['accueil-2', 'profils', 'jeux', 'cores', 'ventilateurs', 'hud'].map((n) => `<image:image><image:loc>${SITE}/assets/img/app/${l}/${n}.webp</image:loc></image:image>`).join('');
 const alts = (en, fr) => `<xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}${fr}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${en}"/>`;
 let sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n';
 for (const [en, fr, pe, pf] of pairs) {
   const home = en === '/';
-  sm += `<url><loc>${SITE}${en}</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>${pe.toFixed(1)}</priority>${alts(en, fr)}${home ? img('en') : ''}</url>\n`;
-  sm += `<url><loc>${SITE}${fr}</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>${pf.toFixed(1)}</priority>${alts(en, fr)}${home ? img('fr') : ''}</url>\n`;
+  const day = home ? HOME_DAY : TODAY;
+  sm += `<url><loc>${SITE}${en}</loc><lastmod>${day}</lastmod><changefreq>monthly</changefreq><priority>${pe.toFixed(1)}</priority>${alts(en, fr)}${home ? img('en') : ''}</url>\n`;
+  sm += `<url><loc>${SITE}${fr}</loc><lastmod>${day}</lastmod><changefreq>monthly</changefreq><priority>${pf.toFixed(1)}</priority>${alts(en, fr)}${home ? img('fr') : ''}</url>\n`;
 }
 sm += '</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);

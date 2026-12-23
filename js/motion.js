@@ -1,8 +1,5 @@
-/* Animations légères du site (accueil, pages légales).
-   - Apparition progressive au défilement (opacity + transform seulement, via la classe .rv-in).
-   - Barre du haut plus opaque une fois la page défilée ; lien de section actif dans la navigation.
-   Rien ne bouge si l'utilisateur réduit les animations ; sans JavaScript tout reste visible.
-   Les blocs déjà animés par site.js (GSAP) ne sont pas touchés : .big, .prof, .pil, .faqlist details, .price. */
+/* Pages légales : apparition progressive au défilement (opacity + transform, classe .rv-in).
+   Rien ne bouge si l'utilisateur réduit les animations ; sans JavaScript tout reste visible. */
 (function () {
   'use strict';
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -10,22 +7,6 @@
   var hasIO = 'IntersectionObserver' in window;
   var STAGGER_MS = 70;
   var STAGGER_MAX = 6;
-
-  /* --- Survol : élévation des cartes (bordure seule pour celles animées par GSAP) --- */
-  $$('.steps li, .feat-col').forEach(function (el) { el.classList.add('lift'); });
-  $$('.prof, .pil').forEach(function (el) { el.classList.add('lift-b'); });
-
-  /* --- Barre du haut : fond plein après quelques pixels --- */
-  var top = document.querySelector('.top');
-  if (top) {
-    var scrolled = null;
-    var onScroll = function () {
-      var v = window.scrollY > 8;
-      if (v !== scrolled) { scrolled = v; top.classList.toggle('is-scrolled', v); }
-    };
-    onScroll();
-    addEventListener('scroll', onScroll, { passive: true });
-  }
 
   /* --- Navigation : section visible surlignée (liens #ancre de la page) --- */
   function spy(links, rootMargin) {
@@ -51,17 +32,11 @@
 
   /* --- Apparition au défilement --- */
   if (reduced || !hasIO) return;
-  var GROUPS = [
-    '.sec-head > :not(.big)',
-    '.steps > li', '.gal', '.scan-copy > p', '.scan-shot',
-    '.feat-cols > .feat-col', '.feat-tags', '.cmp', '.cmp-foot', '.note-c',
-    '.doc-head > *', '.doc > h2', '.doc > .tip', '.doc > table',
-    '.foot-grid > *'
-  ];
+  var GROUPS = ['.doc-head > *', '.doc > h2', '.doc > .tip', '.doc > table', '.foot-grid > *'];
   var items = [];
   GROUPS.forEach(function (sel) {
     $$(sel).forEach(function (el) {
-      if (el.closest('#hero') || el.classList.contains('rv')) return;
+      if (el.classList.contains('rv')) return;
       // Décalage en cascade entre éléments frères d'un même groupe
       var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.style.setProperty('--d', Math.min(idx, STAGGER_MAX) * STAGGER_MS + 'ms');
