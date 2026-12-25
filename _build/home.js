@@ -14,7 +14,7 @@ const DISCORD = 'https://discord.gg/6hES7Hn3u7';
 const { version: VERSION } = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'));
 const SIZE = 14; // Mo
 const SETUP = `https://api.keygen.sh/v1/accounts/ed8b4216-32e6-4907-9fa5-d7ac75a678fa/artifacts/KarmaaOptimizer-Setup-${VERSION}.exe?product=d4a482f2-34c2-4bec-824a-615f3516a647`;
-const TODAY = '2026-12-23';
+const TODAY = '2026-12-25';
 const V = { css: 27, img: 1, demo: 1, checkout: 3, extras: 4, og: 60 };
 
 /* Mêmes tracés que dans l'app (rust/app/ui/theme.slint et rust/app/src/view/icons.rs). */
@@ -72,7 +72,7 @@ const T = {
     demoTitle: 'Visite l’app',
     demoHint: 'Clique dans le menu de l’app : elle répond.',
     demoHintSmall: 'Choisis une page de l’app :',
-    demoNote: `Vraies pages de la version ${VERSION}. Les mesures affichées sont des exemples.`,
+    demoNote: `Vraies pages de la version 2.0. Les mesures affichées sont des exemples.`,
     pages: { 'accueil-1': 'Accueil, profil Quotidien', 'accueil-2': 'Accueil', 'accueil-3': 'Accueil, profil Compétition', profils: 'Profils', jeux: 'Mes jeux', 'mode-jeu': 'Mode jeu', fps: 'FPS et latence', applications: 'Applications', temperatures: 'Températures', ventilateurs: 'Ventilateurs', manette: 'Manette', materiel: 'Souris, écran, son', reglages: 'Réglages', windows: 'Windows', entretien: 'Entretien', internet: 'Internet', options: 'Options', note: 'Note de ton PC', 'note-basse': 'Note de ton PC, à améliorer', 'call-of-duty': 'Call of Duty', hud: 'Compteur FPS en jeu', cores: 'Cœurs du processeur', gpu: 'Carte graphique' },
     zones: { daily: 'Choisir le profil Quotidien', games: 'Choisir le profil Jeux', comp: 'Choisir le profil Compétition', check: 'Vérifier la note du PC', fix: 'Tout corriger', cod: 'Ouvrir Call of Duty', hud: 'Ouvrir le compteur FPS', cores: 'Ouvrir les cœurs du processeur', gpu: 'Ouvrir la carte graphique', back: 'Retour' },
     alt: (n) => `KarmaaOptimizer, page « ${n} »`,
@@ -129,7 +129,7 @@ const T = {
     faqH: 'Questions',
     faq: [
       ['Il y a une version gratuite ?', 'Oui. L’app est gratuite à télécharger : note du PC, profil Essentiel, températures, compteur FPS en jeu et nettoyage. La licence Premium (30 €, à vie) ajoute les 3 profils, les réglages dans tes jeux, le mode jeu, les ventilateurs, la manette, les autres outils et Karmaa IA.'],
-      ['J’ai déjà la version 1.4 : je dois refaire quelque chose ?', 'Non. La version 2.0.0 s’installe toute seule. Ta licence, tes réglages et tes courbes de ventilateurs sont gardés.'],
+      ['J’ai déjà la version 1.4 : je dois refaire quelque chose ?', `Non. La version ${VERSION} s’installe toute seule. Ta licence, tes réglages et tes courbes de ventilateurs sont gardés.`],
       ['Comment optimiser Windows 11 pour les jeux ?', 'Ouvre l’app et vérifie la note de ton PC : 24 points (mode Jeu, alimentation, services, pilote graphique, écran…) te montrent ce qui le freine. Applique ensuite un profil, ou les réglages un par un, puis compare tes FPS avant et après. Tout s’annule en un clic.'],
       ['Mes réglages restent après un redémarrage ?', 'Oui. Ils sont enregistrés dans Windows. Si une mise à jour ou un autre logiciel en annule un, l’app le voit au démarrage suivant : elle te prévient, ou le remet toute seule si tu l’as choisi.'],
       ['Comment augmenter ses FPS sur PC ?', 'Commence par ce qui bride le plus : alimentation, mode Jeu, programmes en arrière-plan, pilote graphique à jour et fréquence d’écran bien réglée. L’app vérifie ces points et les corrige. Dans 10 jeux, elle règle aussi les options du jeu lui-même.'],
@@ -168,7 +168,7 @@ const T = {
     demoTitle: 'Tour the app',
     demoHint: 'Click the app’s menu: it responds.',
     demoHintSmall: 'Pick a page of the app:',
-    demoNote: `Real pages from version ${VERSION}. The readings shown are examples.`,
+    demoNote: `Real pages from version 2.0. The readings shown are examples.`,
     pages: { 'accueil-1': 'Home, Everyday profile', 'accueil-2': 'Home', 'accueil-3': 'Home, Competitive profile', profils: 'Profiles', jeux: 'My games', 'mode-jeu': 'Game mode', fps: 'FPS and latency', applications: 'Apps', temperatures: 'Temperatures', ventilateurs: 'Fans', manette: 'Controller', materiel: 'Devices', reglages: 'Settings', windows: 'Windows', entretien: 'Upkeep', internet: 'Internet', options: 'Options', note: 'Your PC’s score', 'note-basse': 'Your PC’s score, to improve', 'call-of-duty': 'Call of Duty', hud: 'In-game FPS counter', cores: 'Processor cores', gpu: 'Graphics card' },
     zones: { daily: 'Choose the Everyday profile', games: 'Choose the Games profile', comp: 'Choose the Competitive profile', check: 'Check the PC’s score', fix: 'Fix everything', cod: 'Open Call of Duty', hud: 'Open the FPS counter', cores: 'Open processor cores', gpu: 'Open graphics card', back: 'Back' },
     alt: (n) => `KarmaaOptimizer, “${n}” page`,
@@ -225,7 +225,7 @@ const T = {
     faqH: 'Questions',
     faq: [
       ['Is there a free version?', 'Yes. The app is free to download: PC score, Essential profile, temperatures, in-game FPS counter and cleaning. A Premium license (€30, for life) adds the 3 profiles, the settings in your games, game mode, fans, controller, the other tools and Karmaa AI.'],
-      ['I already have version 1.4: do I need to redo anything?', 'No. Version 2.0.0 installs on its own. Your license, your settings and your fan curves are kept.'],
+      ['I already have version 1.4: do I need to redo anything?', `No. Version ${VERSION} installs on its own. Your license, your settings and your fan curves are kept.`],
       ['How do I optimize Windows 11 for gaming?', 'Open the app and check your PC’s score: 24 points (Game Mode, power, services, graphics driver, screen…) show what holds it back. Then apply a profile, or the settings one by one, and compare your FPS before and after. Everything undoes in one click.'],
       ['Do my settings stay after a restart?', 'Yes. They are saved in Windows. If an update or other software undoes one, the app sees it at the next startup: it tells you, or puts it back on its own if you chose that.'],
       ['How do I get more FPS on PC?', 'Start with what holds it back the most: power, Game Mode, background programs, an up-to-date graphics driver and the right refresh rate. The app checks these points and fixes them. In 10 games, it also sets the game’s own options.'],
